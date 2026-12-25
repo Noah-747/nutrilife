@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7faf7">
+<title>NutriLife · 个人健康助手</title>
+<style>
+:root{--green:#39794d;--green2:#e9f3eb;--ink:#26372b;--muted:#7c897f;--line:#e8eee8;--bg:#f6f8f6;--white:#fff;--amber:#d5a34f;--blue:#7298b8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:980px;margin:auto;padding:0 16px 100px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 14px}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:var(--green2);display:grid;place-items:center;color:var(--green);font-size:23px}.brand strong{font-size:19px;letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.avatar{border:0;border-radius:50%;width:38px;height:38px;background:var(--green2);color:var(--green);font-weight:700}
+main{padding-top:8px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1px}.greeting{font-size:27px;margin:5px 0 4px}.sub{font-size:13px;color:var(--muted);margin:0 0 19px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 3px 12px rgba(30,65,40,.025)}
+.cal-card{background:#eaf3eb;border:0;padding:18px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.card-head b{font-size:14px}.tag{font-size:10px;color:var(--green);background:#dcebdd;padding:5px 8px;border-radius:20px}
+.cal-line{display:flex;align-items:baseline;gap:5px}.cal-number{font-size:35px;font-weight:750;letter-spacing:-1px;color:#285d39}.cal-line span{font-size:13px;color:#6e8573}.progress{height:8px;background:#d4e3d6;border-radius:20px;overflow:hidden;margin:13px 0 8px}.progress i{display:block;height:100%;background:#4c9661;border-radius:20px;width:0}
+.between{display:flex;justify-content:space-between;color:#718476;font-size:11px}.remaining{color:#285d39;font-weight:650}
+.section-title{font-size:16px;margin:20px 2px 11px;display:flex;align-items:center;justify-content:space-between}.section-title small{font-size:11px;color:var(--muted);font-weight:400}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.macro{padding:12px 10px;background:#fff;border:1px solid var(--line);border-radius:15px}.macro label{font-size:11px;color:var(--muted)}.macro strong{display:block;font-size:22px;margin:6px 0 8px}.macro strong em{font-size:11px;font-style:normal;color:var(--muted);font-weight:400}.mini-progress{height:5px;background:#edf1ed;border-radius:10px;overflow:hidden}.mini-progress i{display:block;height:100%;border-radius:10px}.macro small{display:block;color:var(--muted);font-size:10px;margin-top:6px}
+.meal{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #f0f3f0}.meal:last-child{border:0;padding-bottom:0}.meal-icon{width:40px;height:40px;border-radius:13px;background:#f0f5f0;display:grid;place-items:center;font-size:19px}.meal-info{flex:1;min-width:0}.meal-info b{font-size:13px}.meal-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meal-kcal{text-align:right;font-size:12px;font-weight:650}.meal-kcal small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:4px}
+.primary{border:0;background:var(--green);color:white;border-radius:12px;padding:12px 15px;font-weight:650;font-size:13px;width:100%;margin-top:12px}.secondary{border:1px solid #dce8dd;background:#f7faf7;color:var(--green);border-radius:10px;padding:9px 12px;font-size:12px;font-weight:600}
+.workout{display:flex;gap:12px;align-items:center}.workout-art{width:58px;height:58px;border-radius:15px;background:#eef3f7;display:grid;place-items:center;font-size:25px}.workout-info{flex:1}.workout-info b{font-size:13px}.workout-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chip{font-size:10px;padding:5px 8px;background:#f1f4f1;border-radius:20px;color:#68776b}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
+.nav-inner{width:100%;max-width:600px;display:grid;grid-template-columns:repeat(4,1fr)}.nav-btn{border:0;background:transparent;color:#89958b;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:4px}.nav-btn span{font-size:19px}.nav-btn.active{color:var(--green);font-weight:700}
+.page{display:none}.page.active{display:block}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#68776b}.field input,.field select{width:100%;border:1px solid #dfe8df;border-radius:10px;padding:11px;background:white;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field select:focus{border-color:#79a986}
+.food-list{display:grid;gap:8px}.food-option{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff}.food-option b{font-size:12px}.food-option small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.notice{font-size:11px;line-height:1.6;color:#7b877e;background:#f2f6f2;padding:11px;border-radius:11px;margin-top:12px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}.stat small{color:var(--muted);font-size:11px}.stat b{display:block;font-size:22px;margin-top:6px}
+.exercise{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:9px;background:#fff}.exercise b{font-size:13px}.exercise p{font-size:11px;color:var(--muted);line-height:1.6;margin:6px 0}.exercise .dose{color:var(--green);font-size:11px;font-weight:650}
+.empty{color:var(--muted);font-size:12px;text-align:center;padding:20px 5px}
+.danger{color:#a34a42;border-color:#efd9d6;background:#fff9f8}
+footer{text-align:center;color:#9aa49c;font-size:10px;padding:16px 0}
+@media(min-width:700px){.app{padding:0 28px 50px}.dashboard-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.dashboard-grid .col{min-width:0}.greeting{font-size:31px}.cal-card{padding:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">♧</div><div><strong>NutriLife</strong><small>YOUR PERSONAL HEALTH COMPANION</small></div></div>
+ <button class="avatar" onclick="showPage('profile')" aria-label="个人档案">我</button>
+</header>
+<main>
+<section id="dashboard" class="page active">
+ <div class="eyebrow" id="todayLabel"></div>
+ <h1 class="greeting" id="greeting">早上好！</h1>
+ <p class="sub">今天也为健康的自己迈进一步吧。</p>
+ <div class="dashboard-grid">
+  <div class="col">
+   <div class="card cal-card">
+    <div class="card-head"><b>今日热量摄入</b><span class="tag">每日目标</span></div>
+    <div class="cal-line"><strong class="cal-number" id="calories">0</strong><span>/ <span id="calGoal">2000</span> kcal</span></div>
+    <div class="progress"><i id="calBar"></i></div>
+    <div class="between"><span id="calPercent">已摄入 0%</span><span class="remaining" id="calRemaining">剩余 2,000 kcal</span></div>
+   </div>
+   <div class="section-title">营养摄入情况 <small>今日统计</small></div>
+   <div class="macros" id="macros"></div>
+  </div>
+  <div class="col">
+   <div class="section-title">今日饮食 <small id="mealCount">0 餐记录</small></div>
+   <div class="card" style="padding:5px 14px" id="mealList"></div>
+   <button class="primary" onclick="showPage('food')">＋ 记录一餐饮食</button>
+   <div class="section-title">今日运动计划 <small>轻松开始</small></div>
+   <div class="card">
+    <div class="workout"><div class="workout-art">🏃</div><div class="workout-info"><b>全身基础训练</b><small>入门示例 · 约 20–30 分钟</small></div></div>
+    <div class="chips"><span class="chip">热身 5 分钟</span><span class="chip">力量训练</span><span class="chip">放松 5 分钟</span></div>
+    <button class="secondary" style="width:100%;margin-top:12px" onclick="showPage('exercise')">查看动作与注意事项 →</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="food" class="page">
+ <div class="eyebrow">NUTRITION TRACKER</div><h1 class="greeting">饮食记录</h1><p class="sub">记录食物与份量，自动汇总营养摄入。</p>
+ <div class="card">
+  <div class="card-head"><b>添加食物</b><span class="tag">手动记录</span></div>
+  <form id="foodForm">
+   <div class="form-grid">
+    <div class="field full"><label for="foodName">食物名称</label><input id="foodName" required placeholder="例如：鸡胸肉、米饭、鸡蛋"></div>
+    <div class="field"><label for="mealType">餐次</label><select id="mealType"><option>早餐</option><option>午餐</option><option>晚餐</option><option>加餐</option></select></div>
+    <div class="field"><label for="foodWeight">食用重量（g）</label><input id="foodWeight" type="number" min="1" value="100" required></div>
+    <div class="field"><label for="foodKcal">每 100g 热量（kcal）</label><input id="foodKcal" type="number" min="0" step="0.1" placeholder="例如 165" required></div>
+    <div class="field"><label for="foodProtein">蛋白质（g / 100g）</label><input id="foodProtein" type="number" min="0" step="0.1" placeholder="例如 31" required></div>
+    <div class="field"><label for="foodCarb">碳水（g / 100g）</label><input id="foodCarb" type="number" min="0" step="0.1" placeholder="例如 0" required></div>
+    <div class="field"><label for="foodFat">脂肪（g / 100g）</label><input id="foodFat" type="number" min="0" step="0.1" placeholder="例如 3.6" required></div>
+   </div>
+   <button class="primary" type="submit">保存饮食记录</button>
+  </form>
+  <div class="notice">营养数据请参考食品包装、可靠食物数据库或实际食材信息。烹调油、酱料和饮料也应计入。系统按每 100g 数据和实际重量换算。</div>
+ </div>
+ <div class="section-title">常见食物参考 <small>点击填入示例数据</small></div>
+ <div class="food-list" id="foodPresets"></div>
+ <div class="section-title">今天已记录</div><div class="card" id="foodHistory"></div>
+</section>
+
+<section id="exercise" class="page">
+ <div class="eyebrow">MOVEMENT & TRAINING</div><h1 class="greeting">运动中心</h1><p class="sub">从适合自己的强度开始，循序渐进。</p>
+ <div class="card" style="background:#eaf3eb;border:0"><b style="font-size:14px;color:#285d39">新手全身基础训练</b><p style="font-size:12px;color:#66806d;line-height:1.6">以下为一般健康成年人的低门槛示例。先确认自己没有不适或运动禁忌，按能力调整；有疼痛、头晕或明显不适时立即停止。</p><span class="tag">约 20–30 分钟 · 无器械</span></div>
+ <div class="section-title">训练步骤</div>
+ <div class="exercise"><b>01 · 热身</b><p>原地踏步、肩部绕环、髋部活动，逐渐提高身体温度。</p><div class="dose">约 5 分钟 · 轻松强度</div></div>
+ <div class="exercise"><b>02 · 坐站练习（椅子深蹲）</b><p>使用稳固椅子辅助，臀部向后坐再站起，膝盖方向与脚尖一致。</p><div class="dose">建议 1–2 组 × 8–10 次</div></div>
+ <div class="exercise"><b>03 · 墙壁俯卧撑</b><p>双手撑墙，身体保持一条直线，屈肘靠近墙面再推回。</p><div class="dose">建议 1–2 组 × 8–10 次</div></div>
+ <div class="exercise"><b>04 · 臀桥</b><p>仰卧屈膝，收紧臀部抬起髋部，不要过度挺腰。</p><div class="dose">建议 1–2 组 × 8–12 次</div></div>
+ <div class="exercise"><b>05 · 放松</b><p>轻松步行并温和拉伸，保持自然呼吸，不要弹震式拉伸。</p><div class="dose">约 5 分钟</div></div>
+ <div class="notice">目前版本提供文字动作指导，尚未接入视频库或个性化处方。若有慢性疾病、受伤、孕期或长期缺乏运动等情况，请先咨询合格医疗或运动专业人员。</div>
+</section>
+
+<section id="profile" class="page">
+ <div class="eyebrow">YOUR HEALTH PROFILE</div><h1 class="greeting">个人档案</h1><p class="sub">完善资料，后续用于计算个性化目标。</p>
+ <div class="card">
+  <form id="profileForm"><div class="form-grid">
+   <div class="field"><label for="age">年龄</label><input id="age" type="number" min="13" max="110" placeholder="例如 25"></div>
+   <div class="field"><label for="sex">生理性别（用于估算）</label><select id="sex"><option value="">暂不填写</option><option value="male">男</option><option value="female">女</option></select></div>
+   <div class="field"><label for="height">身高（cm）</label><input id="height" type="number" min="100" max="230" placeholder="例如 170"></div>
+   <div class="field"><label for="weight">当前体重（kg）</label><input id="weight" type="number" min="30" max="300" step=".1" placeholder="例如 65"></div>
+   <div class="field"><label for="goal">健康目标</label><select id="goal"><option>维持健康</option><option>减脂</option><option>增肌</option><option>提高体能</option></select></div>
+   <div class="field"><label for="calorieGoal">每日热量目标（kcal）</label><input id="calorieGoal" type="number" min="800" max="6000" value="2000"></div>
+  </div><button class="primary" type="submit">保存个人资料</button></form>
+  <div class="notice">热量目标默认 2,000 kcal，仅为演示初始值，不代表适合每个人。正式个性化估算还需要活动量、健康状况和目标速度等信息，不建议自行设置过低目标。</div>
+ </div>
+ <div class="card"><b style="font-size:13px">数据管理</b><p style="font-size:11px;color:var(--muted);line-height:1.6">当前版本的数据保存在此浏览器。请定期导出备份；清理网站数据或更换设备可能导致记录丢失。</p><button class="secondary" onclick="exportData()">导出我的数据</button> <button class="secondary danger" onclick="clearData()">清空本机数据</button></div>
+</section>
+</main>
+<footer>NutriLife V1.0 · 关注长期、可持续的健康习惯</footer>
+</div>
+<nav><div class="nav-inner">
+ <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>首页</button>
+ <button class="nav-btn" data-page="food" onclick="showPage('food')"><span>♧</span>饮食</button>
+ <button class="nav-btn" data-page="exercise" onclick="showPage('exercise')"><span>↗</span>运动</button>
+ <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span>◎</span>我的</button>
+</div></nav>
+<script>
+const KEY='nutrilife_v1_data';
+const defaults={meals:[],profile:{calorieGoal:2000}};
+let state=load();
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){return {...defaults};}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function num(id){return Number(document.getElementById(id).value)||0}
+function fmt(n){return Math.round(n*10)/10}
+function today(){return new Date().toISOString().slice(0,10)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='food')renderFood();}
+function totals(){return state.meals.filter(m=>m.date===today()).reduce((a,m)=>{a.kcal+=m.kcal;a.protein+=m.protein;a.carb+=m.carb;a.fat+=m.fat;return a;},{kcal:0,protein:0,carb:0,fat:0});}
+function render(){
+ const d=new Date();document.getElementById('todayLabel').textContent=d.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).toUpperCase();
+ const h=d.getHours();document.getElementById('greeting').textContent=(h<11?'早上好！':h<18?'下午好！':'晚上好！');
+ const t=totals(),goal=Number(state.profile.calorieGoal)||2000,pct=Math.min(100,goal?t.kcal/goal*100:0);
+ document.getElementById('calories').textContent=Math.round(t.kcal).toLocaleString('en-US');document.getElementById('calGoal').textContent=goal.toLocaleString('en-US');
+ document.getElementById('calBar').style.width=pct+'%';document.getElementById('calPercent').textContent='已摄入 '+Math.round(pct)+'%';
+ document.getElementById('calRemaining').textContent='剩余 '+Math.max(0,Math.round(goal-t.kcal)).toLocaleString('en-US')+' kcal';
+ const items=[['蛋白质',t.protein,'g',state.profile.proteinGoal||100,'#43885b'],['碳水',t.carb,'g',state.profile.carbGoal||250,'#d5a34f'],['脂肪',t.fat,'g',state.profile.fatGoal||65,'#7298b8']];
+ document.getElementById('macros').innerHTML=items.map(x=>`<div class="macro"><label>${x[0]}</label><strong>${fmt(x[1])}<em> ${x[2]}</em></strong><div class="mini-progress"><i style="width:${Math.min(100,x[1]/x[3]*100)}%;background:${x[4]}"></i></div><small>参考目标 ${x[3]} ${x[2]}</small></div>`).join('');
+ const meals=state.meals.filter(m=>m.date===today());document.getElementById('mealCount').textContent=meals.length+' 条记录';
+ const groups=['早餐','午餐','晚餐','加餐'];const icons=['☀️','🍱','🌙','🍎'];
+ document.getElementById('mealList').innerHTML=groups.map((g,i)=>{const ms=meals.filter(m=>m.type===g);const kcal=ms.reduce((s,m)=>s+m.kcal,0);const names=ms.map(m=>m.name).join('、');return `<div class="meal"><div class="meal-icon">${icons[i]}</div><div class="meal-info"><b>${g}</b><small>${names||'尚未记录'}</small></div><div class="meal-kcal">${ms.length?Math.round(kcal)+' kcal':'—'}<small>${ms.length?ms.length+' 项食物':''}</small></div></div>`}).join('');
+ renderFood();
+}
+function renderFood(){
+ const presets=[['鸡蛋',143,12.6,0.7,9.5],['熟米饭',116,2.6,25.9,.3],['鸡胸肉（熟）',165,31,0,3.6],['香蕉',89,1.1,22.8,.3],['西兰花',34,2.8,6.6,.4],['全脂牛奶',61,3.2,4.8,3.3]];
+ document.getElementById('foodPresets').innerHTML=presets.map(p=>`<button class="food-option" type="button" onclick="fillPreset('${p[0]}',${p.slice(1).join(',')})"><span><b>${p[0]}</b><small>${p[1]} kcal · 蛋白质 ${p[2]}g / 100g</small></span><span style="color:var(--green)">＋</span></button>`).join('');
+ const list=state.meals.filter(m=>m.date===today());
+ document.getElementById('foodHistory').innerHTML=list.length?list.slice().reverse().map(m=>`<div class="meal"><div class="meal-icon">🥗</div><div class="meal-info"><b>${m.name} · ${m.type}</b><small>${m.weight}g · P ${fmt(m.protein)}g · C ${fmt(m.carb)}g · F ${fmt(m.fat)}g</small></div><div class="meal-kcal">${Math.round(m.kcal)} kcal<small><button class="secondary danger" style="padding:4px 7px;margin-top:4px" onclick="removeMeal('${m.id}')">删除</button></small></div></div>`).join(''):'<div class="empty">今天还没有饮食记录，添加第一项食物吧。</div>';
+}
+function fillPreset(name,k,p,c,f){document.getElementById('foodName').value=name;document.getElementById('foodKcal').value=k;document.getElementById('foodProtein').value=p;document.getElementById('foodCarb').value=c;document.getElementById('foodFat').value=f;document.getElementById('foodWeight').value=100;showPage('food');document.getElementById('foodName').scrollIntoView({behavior:'smooth',block:'center'});}
+document.getElementById('foodForm').addEventListener('submit',e=>{e.preventDefault();const w=num('foodWeight'),factor=w/100;if(w<=0)return;state.meals.push({id:String(Date.now()),date:today(),name:document.getElementById('foodName').value.trim(),type:document.getElementById('mealType').value,weight:w,kcal:num('foodKcal')*factor,protein:num('foodProtein')*factor,carb:num('foodCarb')*factor,fat:num('foodFat')*factor});save();e.target.reset();document.getElementById('foodWeight').value=100;render();showPage('dashboard');});
+function removeMeal(id){state.meals=state.meals.filter(m=>m.id!==id);save();render();}
+document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();state.profile={age:num('age'),sex:document.getElementById('sex').value,height:num('height'),weight:num('weight'),goal:document.getElementById('goal').value,calorieGoal:num('calorieGoal')||2000};save();render();alert('个人资料已保存在当前浏览器。');});
+function hydrateProfile(){const p=state.profile||{};['age','height','weight','calorieGoal'].forEach(k=>{if(p[k])document.getElementById(k).value=p[k]});if(p.sex)document.getElementById('sex').value=p.sex;if(p.goal)document.getElementById('goal').value=p.goal;}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='nutrilife-backup.json';a.click();URL.revokeObjectURL(url);}
+function clearData(){if(confirm('确定清空本机保存的所有 NutriLife 记录吗？此操作无法撤销。')){localStorage.removeItem(KEY);state={...defaults,meals:[],profile:{calorieGoal:2000}};hydrateProfile();render();}}
+hydrateProfile();render();
+</script>
+</body>
+</html>
